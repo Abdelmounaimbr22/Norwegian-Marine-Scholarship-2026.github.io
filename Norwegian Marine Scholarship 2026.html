@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norwegian Marine Scholarship 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#0c4a6e);
+    min-height:100vh;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:auto;
+}
+
+.hero{
+    text-align:center;
+    padding:70px 20px;
+}
+
+.hero h1{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.hero p{
+    opacity:.9;
+    font-size:1.1rem;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    margin:25px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.feature{
+    background:rgba(255,255,255,.08);
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    margin-top:8px;
+    margin-bottom:18px;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:#22c55e;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+}
+
+.hidden{
+    display:none;
+}
+
+#loading{
+    text-align:center;
+    padding:40px;
+}
+
+.loader{
+    width:60px;
+    height:60px;
+    border:6px solid rgba(255,255,255,.2);
+    border-top:6px solid white;
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+#result{
+    text-align:center;
+    padding:40px;
+}
+
+.success{
+    color:#4ade80;
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+.prank{
+    font-size:1.4rem;
+    line-height:2;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="hero">
+<h1>🇳🇴 Norwegian Marine Scholarship 2026</h1>
+<p>Master Scholarship Program in Aquaculture, Fisheries & Marine Sciences</p>
+</div>
+
+<div class="card">
+<h2>Scholarship Benefits</h2>
+<br>
+
+<div class="features">
+
+<div class="feature">
+🎓 Full Tuition Coverage
+</div>
+
+<div class="feature">
+🏠 Free Accommodation
+</div>
+
+<div class="feature">
+✈️ Round-trip Air Ticket
+</div>
+
+<div class="feature">
+💰 Monthly Allowance
+</div>
+
+</div>
+</div>
+
+<div class="card" id="formCard">
+
+<h2>Application Form</h2>
+<br>
+
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your full name">
+
+<label>Email Address</label>
+<input type="email" id="email" placeholder="example@gmail.com">
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="+213 ...">
+
+<label>Date of Birth</label>
+<input type="date" id="birthdate">
+
+<label>Place of Birth</label>
+<input type="text" id="birthplace" placeholder="City of birth">
+
+<label>Academic Level</label>
+<select id="level">
+    <option>Licence 3</option>
+    <option>Bachelor Degree</option>
+    <option>Master 1</option>
+    <option>Master 2</option>
+    <option>Engineer Degree</option>
+    <option>PhD Student</option>
+</select>
+
+<label>Specialization</label>
+<select id="spec">
+    <option>Aquaculture</option>
+    <option>Fisheries Science</option>
+    <option>Marine Biology</option>
+    <option>Hydrobiology</option>
+</select>
+
+<label>Country</label>
+<input type="text" value="Algeria">
+
+<button onclick="applyNow()">
+Submit Application
+</button>
+
+</div>
+
+<div id="loading" class="hidden">
+<div class="loader"></div>
+
+<br>
+
+<h2>Evaluating Academic Profile...</h2>
+<p>Please wait while our system reviews your application.</p>
+
+</div>
+
+<div id="result" class="hidden card">
+
+<div class="success">
+🎉 CONGRATULATIONS!
+</div>
+
+<div class="prank">
+
+After a careful review of your application,
+you have been selected for a very special opportunity.
+
+<br><br>
+
+📢 First, try to graduate from Ténès...
+
+<br><br>
+
+Then we can talk about Norway 🇳🇴😆
+
+<br><br>
+
+🐟 Sponsored by:
+<b>Sarcasm International Marine Recruitment Agency</b>
+
+</div>
+
+</div>
+
+<footer>
+Norwegian Marine Scholarship Program © 2026
+</footer>
+
+</div>
+
+<script>
+
+function applyNow(){
+
+document.getElementById("formCard").classList.add("hidden");
+document.getElementById("loading").classList.remove("hidden");
+
+setTimeout(function(){
+
+document.getElementById("loading").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+
+},4000);
+
+}
+
+</script>
+
+</body>
+</html>
+```
